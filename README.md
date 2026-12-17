@@ -19,11 +19,11 @@ import { $, effect } from "@nowl/mote";
 const count = $(0);
 
 effect(() => {
-  console.log("Count:", count()); // logs: Count: 0
+  console.log("Count:", count.val); // logs: Count: 0
 });
 
-count(1); // logs: Count: 1
-count(2); // logs: Count: 2
+count.val = 1; // logs: Count: 1
+count.val = 2; // logs: Count: 2
 ```
 
 ### `switcher` - Tab utility
@@ -40,6 +40,6 @@ const page = switcher({
   settings,
 }, "main");
 
-page("settings"); // switches to settings
-page("main");     // switches back to main
+page.val = "settings"; // switches to settings
+page.val = "main";     // switches back to main
 ```
