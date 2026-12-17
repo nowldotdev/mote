@@ -1,0 +1,38 @@
+{
+   "name": "@nowl/mote",
+   "type": "module",
+   "version": "0.1.0",
+   "description": "A tiny reactive DOM utility library",
+   "homepage": "https://github.com/nowldotdev/mote#readme",
+   "repository": {
+      "type": "git",
+      "url": "git+https://github.com/nowldotdev/mote.git"
+   },
+   "bugs": "https://github.com/nowldotdev/mote/issues",
+   "exports": {
+      ".": {
+         "types": "./dist/index.d.ts",
+         "import": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+   },
+   "files": [
+      "dist"
+   ],
+   "sideEffects": false,
+   "scripts": {
+      "build": "tsdown",
+      "dev": "tsdown --watch",
+      "format": "biome format --write .",
+      "check": "biome check .",
+      "fix": "biome check --write .",
+      "prepublishOnly": "npm run build"
+   },
+   "devDependencies": {
+      "@biomejs/biome": "2.6.11",
+      "@tsconfig/strictest": "^2.0.9",
+      "tsdown": "^0.23.1",
+      "typescript": "^7.0.2"
+   },
+   "license": "MIT"
+}
