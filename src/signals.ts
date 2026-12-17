@@ -1,7 +1,6 @@
 export type Effect = () => void;
 export interface Signal<T> {
-   (): T;
-   (value: T): T;
+   val: T;
 }
 
 const effectStack: Effect[] = [];
@@ -14,25 +13,26 @@ const effectStack: Effect[] = [];
  * @param val - The initial value.
  * @returns A callable getter and setter.
  */
-function signal<T>(val: T): Signal<T> {
+function signal<T>(value: T): Signal<T> {
    const subs = new Set<Effect>();
 
-   return (...nv: [] | [T]): T => {
-      if (nv.length) {
-         const prev = val;
-         val = nv[0];
-         if (!Object.is(val, prev)) {
+   return {
+      get val(): T {
+         const active = effectStack.at(-1);
+         if (active) subs.add(active);
+         return value;
+      },
+
+      set val(next: T) {
+         const prev = value;
+         value = next;
+         if(!Object.is(prev, value)) {
             subs.forEach((e) => {
                e();
             });
          }
-      } else {
-         const active = effectStack.at(-1);
-         if (active) subs.add(active);
       }
-
-      return val;
-   };
+   }
 }
 
 export const $ = signal;
@@ -74,7 +74,7 @@ export function effect(cb: Effect) {
 export function untrack<T>(signal: Signal<T>): T {
    effectStack.push(() => {});
    try {
-      return signal();
+      return signal.val;
    } finally {
       effectStack.pop();
    }

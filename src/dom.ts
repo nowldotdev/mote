@@ -37,7 +37,7 @@ export function switcher<const T extends Record<string, HTMLElement>>(
    const signal = $(selected);
 
    effect(() => {
-      const val = signal();
+      const val = signal.val;
       for (const [name, el] of Object.entries(tabs)) {
          el.hidden = name !== val;
       }
